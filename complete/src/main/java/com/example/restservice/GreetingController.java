@@ -13,7 +13,7 @@ public class GreetingController {
   private final AtomicLong counter = new AtomicLong();
 
   @GetMapping("/greeting")
-  public Greeting greeting(@RequestParam(defaultValue = "visitor") String name) {
+  public Greeting greeting(@RequestParam(defaultValue = "Guest") String name) {
     return new Greeting(counter.incrementAndGet(), template.formatted(name));
   }
 }
