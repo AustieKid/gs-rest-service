@@ -21,7 +21,7 @@ public class GreetingControllerTests {
         .exchange()
         .expectStatus().isOk()
         .expectBody()
-        .jsonPath("$.content").isEqualTo("Hello, visitor!");
+        .jsonPath("$.content").isEqualTo("Hello, Guest!");
   }
 
   @Test
