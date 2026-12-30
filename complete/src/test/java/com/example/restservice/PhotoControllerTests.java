@@ -14,6 +14,15 @@ public class PhotoControllerTests {
     private RestTestClient client;
 
     @Test
+    void listPhotosReturnsSamplePhoto() {
+        client.get().uri("/photos")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$").isArray()
+                .jsonPath("$[0].id").isEqualTo(17);
+    }
+    @Test
     void existingPhotoReturnsMetadata() {
         client.get().uri("/photos/17")
                 .exchange()
