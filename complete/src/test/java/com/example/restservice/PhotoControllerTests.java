@@ -14,6 +14,14 @@ public class PhotoControllerTests {
     private RestTestClient client;
 
     @Test
+    void secondPhotoReturnsItsOwnFilename() {
+        client.get().uri("/photos/23")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.filename").isEqualTo("IMG_0043.jpg");
+    }
+    @Test
     void listPhotosReturnsSamplePhoto() {
         client.get().uri("/photos")
                 .exchange()
