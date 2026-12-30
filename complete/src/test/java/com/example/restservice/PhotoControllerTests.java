@@ -28,7 +28,8 @@ public class PhotoControllerTests {
                 .expectStatus().isOk()
                 .expectBody()
                 .jsonPath("$").isArray()
-                .jsonPath("$[0].id").isEqualTo(17);
+                .jsonPath("$[0].id").isEqualTo(17)
+                .jsonPath("$[1].id").isEqualTo(23);
     }
     @Test
     void existingPhotoReturnsMetadata() {
